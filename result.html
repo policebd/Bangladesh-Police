@@ -18,11 +18,11 @@
     .btn-open { background: #fff; color: #0b6b3a; border: 1px solid #0b6b3a; }
 
     /* ===== MODERN SEPARATED VIVA / WRITTEN NOTICE BOX (vvn-) ===== */
-    .vvn-wrap { position: relative; }
     .vvn-notice {
-      position: absolute; top: 16px; left: 16px; right: 16px; z-index: 5;
+      position: relative;
       display: flex; align-items: flex-start; gap: 14px;
       padding: 18px 44px 18px 18px;
+      margin-bottom: 16px;
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -30,7 +30,7 @@
       border-left: 6px solid #10b981;
       border-radius: 12px;
       color: #0f172a;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
       animation: vvn-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .vvn-icon {
@@ -87,7 +87,7 @@
       from { opacity: 0; transform: translateY(-16px) scale(0.98); } 
       to { opacity: 1; transform: none; } 
     }
-    @media (max-width: 480px) { .vvn-notice { top: 8px; left: 8px; right: 8px; padding: 12px 36px 12px 12px; } }
+    @media (max-width: 480px) { .vvn-notice { padding: 12px 36px 12px 12px; } }
   </style>
 </head>
 <body>
@@ -102,8 +102,6 @@
 
 <!-- back-to-top button -->
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
-
-<!-- ========== HEADER ========== -->
 
 <main>
 
@@ -244,7 +242,6 @@
       pdf: 'result.pdf',
       viva: true,
       vivaText: '⚠ Waiting for police verification.......Result will publish in 12 NOV 2026.'
-
     }
   };
 
@@ -353,19 +350,19 @@
           '<div class="rc-title"><strong>BANGLADESH POLICE</strong><small>' + esc(r.title) + '</small></div>' +
         '</div>' +
         '<dl class="rc-info">' + infoRow('Registration No.', r.reg) + '</dl>' +
-        '<div class="pdf-box vvn-wrap">' +
-          (r.viva
-            ? '<div class="vvn-notice" id="vvnNotice" role="status">' +
-                '<span class="vvn-icon" aria-hidden="true">&#10003;</span>' +
-                '<div class="vvn-body">' +
-                  '<div class="vvn-item"><strong class="vvn-title">Passed in Viva.</strong></div>' +
-                  '<div class="vvn-item"><strong class="vvn-title">Selected for Written Exam.</strong></div>' +
-                  '<div class="vvn-item"><strong class="vvn-title">⏩ <span style="color:green;">Congratulation! SHEIKH SADI MOHAMMAD.</span>   You Passed in Written Exam.</strong></div>' +
-                  '<div class="vvn-item"><span class="vvn-text">' + esc(r.vivaText || '') + '</span></div>' +
-                '</div>' +
-                '<button type="button" class="vvn-close" id="vvnClose" aria-label="Close notice">×</button>' +
-              '</div>'
-            : '') +
+        (r.viva
+          ? '<div class="vvn-notice" id="vvnNotice" role="status">' +
+              '<span class="vvn-icon" aria-hidden="true">&#10003;</span>' +
+              '<div class="vvn-body">' +
+                '<div class="vvn-item"><strong class="vvn-title">Passed in Viva.</strong></div>' +
+                '<div class="vvn-item"><strong class="vvn-title">Selected for Written Exam.</strong></div>' +
+                '<div class="vvn-item"><strong class="vvn-title">⏩ <span style="color:green;">Congratulation! SHEIKH SADI MOHAMMAD.</span>   You Passed in Written Exam.</strong></div>' +
+                '<div class="vvn-item"><span class="vvn-text">' + esc(r.vivaText || '') + '</span></div>' +
+              '</div>' +
+              '<button type="button" class="vvn-close" id="vvnClose" aria-label="Close notice">×</button>' +
+            '</div>'
+          : '') +
+        '<div class="pdf-box">' +
           '<div class="pdf-pages" id="pdfPages"><p class="pdf-loading">Loading PDF…</p></div>' +
         '</div>' +
         '<div class="rc-actions">' +
