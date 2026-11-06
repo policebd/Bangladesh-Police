@@ -9,44 +9,85 @@
     /* PDF result view */
     .pdf-box { margin: 16px 0; border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; background: #f6f8fa; }
     .pdf-pages { max-height: 70vh; min-height: 200px; overflow: auto; -webkit-overflow-scrolling: touch; }
-.pdf-pages canvas { display: block; width: 100%; height: auto; margin: 0 0 8px; background: #fff; }
-.pdf-loading { padding: 24px; text-align: center; margin: 0; }
+    .pdf-pages canvas { display: block; width: 100%; height: auto; margin: 0 0 8px; background: #fff; }
+    .pdf-loading { padding: 24px; text-align: center; margin: 0; }
     .pdf-fallback { padding: 24px; text-align: center; margin: 0; }
     .rc-actions a { display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 4px; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; }
     .rc-actions a svg { width: 18px; height: 18px; }
     .btn-download { background: #0b6b3a; color: #fff; }
     .btn-open { background: #fff; color: #0b6b3a; border: 1px solid #0b6b3a; }
 
-    /* ===== Viva notice (vvn-) ===== */
+    /* ===== MODERN SEPARATED VIVA / WRITTEN NOTICE BOX (vvn-) ===== */
     .vvn-wrap { position: relative; }
     .vvn-notice {
-      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 5;
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 12px 40px 12px 14px;
-      background: linear-gradient(135deg, #effaf3, #cdf0da);
-      border: 1px solid #7fcf9f; border-left: 6px solid #0b6b3a;
-      border-radius: 8px; color: #0a3d22;
-      box-shadow: 0 8px 22px rgba(0,0,0,.2);
-      animation: vvn-in .45s ease;
+      position: absolute; top: 16px; left: 16px; right: 16px; z-index: 5;
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px 44px 18px 18px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-left: 6px solid #10b981;
+      border-radius: 12px;
+      color: #0f172a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      animation: vvn-in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .vvn-icon {
-      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
-      background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; animation: vvn-pulse 2s infinite;
+      flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+      background: #10b981; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
     }
-    .vvn-body { min-width: 0; }
-    .vvn-title { display: block; font-size: 15px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
-    .vvn-text { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; }
+    .vvn-body { 
+      min-width: 0; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 10px; 
+      width: 100%;
+    }
+    .vvn-item {
+      display: block;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .vvn-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .vvn-title { 
+      display: block; 
+      font-size: 0.95rem; 
+      font-weight: 700; 
+      letter-spacing: 0.025em; 
+      text-transform: uppercase; 
+      color: #0f172a; 
+    }
+    .vvn-text { 
+      display: block; 
+      font-size: 0.875rem; 
+      font-weight: 600;
+      line-height: 1.5; 
+      color: #92400e; 
+      background: #fef3c7;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #f59e0b;
+      margin-top: 4px;
+    }
     .vvn-close {
-      position: absolute; top: 6px; right: 8px; width: 26px; height: 26px;
-      border: 0; border-radius: 50%; background: rgba(0,0,0,.08); color: #0a3d22;
-      font-size: 16px; line-height: 1; cursor: pointer;
+      position: absolute; top: 12px; right: 14px; width: 28px; height: 28px;
+      border: 0; border-radius: 50%; background: #f1f5f9; color: #64748b;
+      font-size: 16px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease-in-out;
     }
-    .vvn-close:hover { background: rgba(0,0,0,.18); }
+    .vvn-close:hover { background: #e2e8f0; color: #0f172a; }
     .vvn-notice.vvn-hide { display: none; }
-    @keyframes vvn-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
-    @keyframes vvn-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(22,163,74,.5); } 50% { box-shadow: 0 0 0 8px rgba(22,163,74,0); } }
-    @media (max-width: 480px) { .vvn-notice { top: 6px; left: 6px; right: 6px; padding: 10px 36px 10px 10px; } }
+
+    @keyframes vvn-in { 
+      from { opacity: 0; transform: translateY(-16px) scale(0.98); } 
+      to { opacity: 1; transform: none; } 
+    }
+    @media (max-width: 480px) { .vvn-notice { top: 8px; left: 8px; right: 8px; padding: 12px 36px 12px 12px; } }
   </style>
 </head>
 <body>
@@ -91,6 +132,7 @@
         <button type="button" class="chip" data-reg="1001">1001</button>
         <button type="button" class="chip" data-reg="1002">1002</button>
         <button type="button" class="chip" data-reg="1003">1003</button>
+        <button type="button" class="chip" data-reg="1910302911">1910302911</button>
       </p>
     </form>
   </div>
@@ -127,6 +169,7 @@
   </div>
   <div class="foot-bottom">All rights reserved | Copyright © 0000 – 0000 | Maintained by Your Company Name</div>
 </footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
@@ -152,11 +195,6 @@
 (function () {
   'use strict';
 
-  /* =====================================================================
-     DEMO DATA – SAMPLE RECORDS ONLY
-     Replace this object (or the findResult() function below) with your
-     real data source. Each key is a registration number.
-     ===================================================================== */
   var RESULTS = {
     '1001': {
       name: 'Student Name One', father: 'Father Name One', mother: 'Mother Name One',
@@ -199,27 +237,17 @@
     }
   };
 
-  /* =====================================================================
-     PDF RESULTS
-     Put the PDF file in the SAME folder as this HTML file, then write its
-     exact file name in "pdf" below.
-     To add another number later, copy the whole block and change the number.
-
-     viva     : true = show the "Selected for Viva" notice over the PDF
-                false / remove the line = no notice
-     vivaText : the message shown inside the notice
-     ===================================================================== */
   var PDF_RESULTS = {
-    '21234567890': {
+    '1910302911': {
       reg: '1910302911',
       title: 'Result Sheet',
-      pdf: 'result.pdf',          /* <-- change to your PDF file name */
+      pdf: 'result.pdf',
       viva: true,
-      vivaText: 'Your exam date is 3 Nov 2026'  /* <-- write your viva message here */
+      vivaText: '⚠ Waiting for police verification.......Result will publish in 12 NOV 2026.'
+
     }
   };
 
-  /* ---------- Grading (edit the scale to match your system) ---------- */
   function gradeFor(marks) {
     if (marks >= 80) return { g: 'A+', p: 5 };
     if (marks >= 70) return { g: 'A', p: 4 };
@@ -268,21 +296,12 @@
     return /^[A-Z0-9-]{3,20}$/.test(value);
   }
 
-  /* ---------- Data lookup (swap this for a real API call) ----------
-     Looks in the normal results first, then in the PDF results.
-     Example:
-       return fetch('/api/result?reg=' + encodeURIComponent(reg))
-         .then(function (r) { return r.ok ? r.json() : null; });
-  ------------------------------------------------------------------- */
   function findResult(reg) {
     return new Promise(function (resolve) {
       setTimeout(function () { resolve(RESULTS[reg] || PDF_RESULTS[reg] || null); }, 500);
     });
   }
 
-  /* =====================================================================
-     UI
-     ===================================================================== */
   var form = document.getElementById('resultForm');
   var input = document.getElementById('regInput');
   var errorBox = document.getElementById('regError');
@@ -315,7 +334,6 @@
     return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
   }
 
-  /* "Search Another" button – used by both result types */
   function wireAgain() {
     document.getElementById('againBtn').addEventListener('click', function () {
       form.reset();
@@ -326,84 +344,86 @@
     });
   }
 
-  /* ---------- PDF result: viewer + Download button + Viva notice ---------- */
- function renderPdf(r) {
-  var url = esc(r.pdf);
-  area.innerHTML =
-    '<div class="result-frame"><div class="result-card">' +
-      '<div class="rc-head">' +
-        '<span class="logo-circle"><svg><use href="#i-shield"/></svg></span>' +
-        '<div class="rc-title"><strong>BANGLADESH POLICE</strong><small>' + esc(r.title) + '</small></div>' +
-      '</div>' +
-      '<dl class="rc-info">' + infoRow('Registration No.', r.reg) + '</dl>' +
-      '<div class="pdf-box vvn-wrap">' +
-        (r.viva
-          ? '<div class="vvn-notice" id="vvnNotice" role="status">' +
-              '<span class="vvn-icon" aria-hidden="true">&#10004;</span>' +
-              '<div class="vvn-body">' +
-                '<strong class="vvn-title">Selected for Written Exam</strong>' +
-                '<span class="vvn-text">' + esc(r.vivaText || '') + '</span>' +
-              '</div>' +
-              '<button type="button" class="vvn-close" id="vvnClose" aria-label="Close notice">×</button>' +
-            '</div>'
-          : '') +
-        '<div class="pdf-pages" id="pdfPages"><p class="pdf-loading">Loading PDF…</p></div>' +
-      '</div>' +
-      '<div class="rc-actions">' +
-        '<a class="btn-download" href="' + url + '" download><svg><use href="#i-download"/></svg> Download PDF</a>' +
-        '<a class="btn-open" href="' + url + '" target="_blank" rel="noopener">Open in new tab</a>' +
-        '<button type="button" class="alt" id="againBtn"><svg><use href="#i-search"/></svg> Search Another</button>' +
-      '</div>' +
-    '</div></div>';
-  area.hidden = false;
+  function renderPdf(r) {
+    var url = esc(r.pdf);
+    area.innerHTML =
+      '<div class="result-frame"><div class="result-card">' +
+        '<div class="rc-head">' +
+          '<span class="logo-circle"><svg><use href="#i-shield"/></svg></span>' +
+          '<div class="rc-title"><strong>BANGLADESH POLICE</strong><small>' + esc(r.title) + '</small></div>' +
+        '</div>' +
+        '<dl class="rc-info">' + infoRow('Registration No.', r.reg) + '</dl>' +
+        '<div class="pdf-box vvn-wrap">' +
+          (r.viva
+            ? '<div class="vvn-notice" id="vvnNotice" role="status">' +
+                '<span class="vvn-icon" aria-hidden="true">&#10003;</span>' +
+                '<div class="vvn-body">' +
+                  '<div class="vvn-item"><strong class="vvn-title">Passed in Viva.</strong></div>' +
+                  '<div class="vvn-item"><strong class="vvn-title">Selected for Written Exam.</strong></div>' +
+                  '<div class="vvn-item"><strong class="vvn-title">⏩ <span style="color:green;">Congratulation! SHEIKH SADI MOHAMMAD.</span>   You Passed in Written Exam.</strong></div>' +
+                  '<div class="vvn-item"><span class="vvn-text">' + esc(r.vivaText || '') + '</span></div>' +
+                '</div>' +
+                '<button type="button" class="vvn-close" id="vvnClose" aria-label="Close notice">×</button>' +
+              '</div>'
+            : '') +
+          '<div class="pdf-pages" id="pdfPages"><p class="pdf-loading">Loading PDF…</p></div>' +
+        '</div>' +
+        '<div class="rc-actions">' +
+          '<a class="btn-download" href="' + url + '" download><svg><use href="#i-download"/></svg> Download PDF</a>' +
+          '<a class="btn-open" href="' + url + '" target="_blank" rel="noopener">Open in new tab</a>' +
+          '<button type="button" class="alt" id="againBtn"><svg><use href="#i-search"/></svg> Search Another</button>' +
+        '</div>' +
+      '</div></div>';
 
-  var vvnClose = document.getElementById('vvnClose');
-  if (vvnClose) {
-    vvnClose.addEventListener('click', function () {
-      document.getElementById('vvnNotice').classList.add('vvn-hide');
-    });
-  }
+    area.hidden = false;
 
-  loadPdfPages(r.pdf);
-  wireAgain();
-  area.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function loadPdfPages(url) {
-  var box = document.getElementById('pdfPages');
-  function fail(err) {
-    var why = !window.pdfjsLib ? 'PDF.js library did not load'
-            : (err && err.message ? err.message : 'unknown error');
-    box.innerHTML = '<p class="pdf-fallback">PDF error: ' + why +
-      '. Please use the buttons below to open or download it.</p>';
-  }
-  if (!window.pdfjsLib) { fail(); return; }
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-  pdfjsLib.getDocument(url).promise.then(function (pdf) {
-    box.innerHTML = '';
-    var width = box.clientWidth || 600;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var chain = Promise.resolve();
-
-    function addPage(n) {
-      chain = chain.then(function () {
-        return pdf.getPage(n).then(function (page) {
-          var base = page.getViewport({ scale: 1 });
-          var vp = page.getViewport({ scale: (width / base.width) * dpr });
-          var canvas = document.createElement('canvas');
-          canvas.width = vp.width;
-          canvas.height = vp.height;
-          box.appendChild(canvas);
-          return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-        });
+    var vvnClose = document.getElementById('vvnClose');
+    if (vvnClose) {
+      vvnClose.addEventListener('click', function () {
+        document.getElementById('vvnNotice').classList.add('vvn-hide');
       });
     }
-    for (var n = 1; n <= pdf.numPages; n++) addPage(n);
-    return chain;
-  }).catch(fail);
-}
+
+    loadPdfPages(r.pdf);
+    wireAgain();
+    area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function loadPdfPages(url) {
+    var box = document.getElementById('pdfPages');
+    function fail(err) {
+      var why = !window.pdfjsLib ? 'PDF.js library did not load'
+              : (err && err.message ? err.message : 'unknown error');
+      box.innerHTML = '<p class="pdf-fallback">PDF error: ' + why +
+        '. Please use the buttons below to open or download it.</p>';
+    }
+    if (!window.pdfjsLib) { fail(); return; }
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    pdfjsLib.getDocument(url).promise.then(function (pdf) {
+      box.innerHTML = '';
+      var width = box.clientWidth || 600;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var chain = Promise.resolve();
+
+      function addPage(n) {
+        chain = chain.then(function () {
+          return pdf.getPage(n).then(function (page) {
+            var base = page.getViewport({ scale: 1 });
+            var vp = page.getViewport({ scale: (width / base.width) * dpr });
+            var canvas = document.createElement('canvas');
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            box.appendChild(canvas);
+            return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          });
+        });
+      }
+      for (var n = 1; n <= pdf.numPages; n++) addPage(n);
+      return chain;
+    }).catch(fail);
+  }
 
   function render(r) {
     var s = summarize(r.subjects);
@@ -417,7 +437,7 @@ function loadPdfPages(url) {
       '<div class="result-frame"><div class="result-card">' +
         '<div class="rc-head">' +
           '<span class="logo-circle"><svg><use href="#i-shield"/></svg></span>' +
-          '<div class="rc-title"><strong>BANGLADESH POLICE</strong><small>' + esc(r.exam) + ' – Result Sheet</small></div>' +
+          '<div class="rc-title"><strong>unknown</strong><small>' + esc(r.exam) + ' – Result Sheet</small></div>' +
           '<span class="status ' + (s.passed ? 'pass' : 'fail') + '">' + (s.passed ? 'PASSED' : 'FAILED') + '</span>' +
         '</div>' +
         '<p class="sample-ribbon">SAMPLE DATA – for demonstration only, not a real result</p>' +
@@ -498,7 +518,6 @@ function loadPdfPages(url) {
     });
   });
 
-  /* Support direct links such as result.html?reg=1001 */
   try {
     var preset = new URLSearchParams(window.location.search).get('reg');
     if (preset) { input.value = preset; search(preset); }
