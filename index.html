@@ -1,3 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10111a">
+  <title>OnlyTwo — Private Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" class="app">
+    <section id="gate" class="gate">
+      <div class="brand"><div class="brand-mark">◈</div><span>onlytwo</span></div>
+      <div class="gate-card">
+        <div class="lock-icon">⌑</div>
+        <p class="eyebrow">A PRIVATE SPACE FOR TWO</p>
+        <h1>Your conversation,<br><span>just between two.</span></h1>
+        <p class="muted">Enter the shared password to open your private inbox.</p>
+        <form id="password-form">
+          <label for="password">Shared password</label>
+          <div class="password-wrap"><input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required><button type="button" id="toggle-password" aria-label="Show password">◉</button></div>
+          <p id="password-error" class="error" aria-live="polite"></p>
+          <button class="primary full" type="submit">Unlock chat <span>→</span></button>
+        </form>
+        <p class="gate-foot">PRIVATE • SIMPLE • ONLY TWO</p>
+      </div>
+      <p class="tiny-note">A minimal space for your messages and memories.</p>
+    </section>
+
+    <section id="choose" class="choose hidden">
+      <div class="brand"><div class="brand-mark">◈</div><span>onlytwo</span></div>
+      <div class="choose-card">
+        <p class="eyebrow">IDENTITY</p><h1>Who’s here?</h1>
+        <p class="muted">Choose your profile. The other device should choose the remaining profile.</p>
+        <button class="profile-choice one" data-user="one"><span class="avatar avatar-one">1</span><span><b>User One</b><small>Violet profile</small></span><span class="arrow">→</span></button>
+        <button class="profile-choice two" data-user="two"><span class="avatar avatar-two">2</span><span><b>User Two</b><small>Teal profile</small></span><span class="arrow">→</span></button>
+        <p class="tiny-note">This demo remembers your choice on this browser.</p>
+      </div>
+    </section>
+
+    <section id="chat" class="chat hidden">
+      <header class="topbar">
+        <div class="brand small-brand"><div class="brand-mark">◈</div><span>onlytwo</span></div>
+        <div class="header-actions"><span class="secure-label"><i></i> PRIVATE SPACE</span><button id="switch-user" class="icon-btn" title="Change profile">⇄</button><button id="lock" class="icon-btn" title="Lock">⌑</button></div>
+      </header>
+      <div class="chat-layout">
+        <aside class="sidebar">
+          <div class="inbox-heading"><div><p class="eyebrow">YOUR SPACE</p><h2>Messages</h2></div><span class="online-dot"></span></div>
+          <div class="conversation active"><div id="side-avatar" class="avatar avatar-two">2</div><div class="conversation-copy"><b id="side-name">User Two</b><small>Private conversation</small></div><span class="conversation-dot"></span></div>
+          <div class="sidebar-bottom"><div class="profile-mini"><div id="my-avatar" class="avatar avatar-one">1</div><div><b id="my-name">User One</b><small>You're using this profile</small></div></div><p>Only two profiles. One private space.</p></div>
+        </aside>
+        <section class="conversation-panel">
+          <div class="conversation-header"><div id="peer-avatar" class="avatar avatar-two">2</div><div class="peer-info"><b id="peer-name">User Two</b><small><i class="online-dot"></i> Your conversation</small></div><span class="header-lock">⌑ End-to-end style private space</span></div>
+          <div id="messages" class="messages"><div class="empty-state"><div class="empty-art">✳</div><h3>Your story starts here.</h3><p>Send a message, photo or video to begin.</p></div></div>
+          <div id="file-preview" class="file-preview hidden"></div>
+          <form id="composer" class="composer">
+            <label class="attach-btn" for="media-input" title="Attach photo or video">＋</label>
+            <input id="media-input" type="file" accept="image/*,video/*" hidden>
+            <textarea id="message-input" rows="1" placeholder="Write a message..." aria-label="Write a message"></textarea>
+            <button class="send-btn" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <div class="composer-note">A quiet place for the two of you.</div>
+        </section>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
 <!DOCTYPE html>
 <!-- saved from url=(0026)https://www.police.gov.bd/ -->
 <html lang="en" style="font-size: 16px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
